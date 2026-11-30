@@ -1,0 +1,45 @@
+//Time Complexity:O(n)
+//Space Complexity:O(n)
+
+
+class Solution {
+public:
+    int clumsy(int n) {
+       vector<int>st;
+       st.push_back(n);
+       int k=0;
+       for(int i=n-1;i>=1;i--){
+        if(k%4==0){
+            int x=st.back();st.pop_back();
+            x*=i;
+            st.push_back(x);
+        }
+        else if(k%4==1){
+             int x=st.back();st.pop_back();
+             x/=i;
+             st.push_back(x);
+        }
+        else if(k%4==2){
+             st.push_back(i);
+
+        }
+        else if(k%4==3){
+            st.push_back(i);
+        }
+
+        k++;
+       }
+
+       int ans=st[0];
+       for(int i=1;i<st.size();i++){
+           if(i%2==1){
+              ans+=st[i]; 
+           }
+           else{
+               ans-=st[i];
+           }
+       }
+
+       return ans;
+    }
+};
