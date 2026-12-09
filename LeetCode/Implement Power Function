@@ -1,0 +1,24 @@
+//Time Complexity:O(logn)
+//Space Complexity:O(1)
+
+
+/// -------------------------------------------InterviewBit Problem-199------------------------------------
+int Solution::pow(int x, int n, int d) {
+   
+    
+    long long base=((x%d)+d)%d;
+    long long result=1%d;
+    long long power=n;
+    while(power){
+        if(power%2==0){
+            base=(base*base)%d;
+            power/=2;
+        }
+        else{
+            result=(result*base)%d;
+            power--;
+        }
+    }
+    
+    return (int)result;
+}
